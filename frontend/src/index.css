@@ -1,0 +1,236 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;600&display=swap');
+
+:root{
+  color-scheme: dark;
+  --nav-height: 74px;
+  --lux-bg: #0d0a07;
+  --lux-bg-alt: #140f0b;
+  --lux-surface: #1a120d;
+  --lux-card: #1f1711;
+  --lux-card-alt: #251b13;
+  --lux-border: rgba(244, 162, 89, 0.25);
+  --lux-border-strong: rgba(244, 162, 89, 0.48);
+  --lux-text: #fdf6ef;
+  --lux-muted: #d6c4b4;
+  --lux-accent: #f4a259;
+  --lux-accent-strong: #ff8b3d;
+  --lux-accent-soft: rgba(244, 162, 89, 0.18);
+  --lux-danger: #ff9b8a;
+  --lux-danger-strong: #ff6b6b;
+  --lux-danger-soft: rgba(255, 118, 96, 0.16);
+  --lux-success: #7dd3b0;
+  --lux-info: #a8c8ff;
+  --lux-glow: rgba(244, 162, 89, 0.16);
+  --lux-contrast-soft: rgba(255, 255, 255, 0.18);
+  --lux-shadow: 0 30px 70px rgba(5, 3, 2, 0.75);
+  --lux-card-shadow: 0 25px 55px rgba(0, 0, 0, 0.55);
+  --lux-panel-deep: #23160d;
+  --lux-panel-mid: #1a100a;
+  --lux-panel-muted: #150c08;
+  --lux-panel-contrast: #120a06;
+  --accent: var(--lux-accent);
+  --accent-2: var(--lux-accent-strong);
+  --text: var(--lux-text);
+  --muted: var(--lux-muted);
+  --bg: var(--lux-bg);
+  --card: var(--lux-card);
+  --border: var(--lux-border);
+}
+
+:root[data-theme='light']{
+  color-scheme: light;
+  --nav-height: 74px;
+  --lux-bg: #fff9f3;
+  --lux-bg-alt: #f7ede4;
+  --lux-surface: #fff6ef;
+  --lux-card: #fff1e3;
+  --lux-card-alt: #f8e4d4;
+  --lux-border: rgba(213, 122, 44, 0.28);
+  --lux-border-strong: rgba(213, 122, 44, 0.55);
+  --lux-text: #2b1c10;
+  --lux-muted: #86644a;
+  --lux-accent: #d9772f;
+  --lux-accent-strong: #bf5a12;
+  --lux-accent-soft: rgba(217, 119, 47, 0.18);
+  --lux-danger: #c44536;
+  --lux-danger-strong: #a1261a;
+  --lux-danger-soft: rgba(196, 69, 54, 0.12);
+  --lux-success: #2f855a;
+  --lux-info: #3864b5;
+  --lux-glow: rgba(217, 119, 47, 0.25);
+  --lux-contrast-soft: rgba(0, 0, 0, 0.14);
+  --lux-shadow: 0 25px 60px rgba(217, 119, 47, 0.22);
+  --lux-card-shadow: 0 20px 45px rgba(217, 119, 47, 0.18);
+  --lux-panel-deep: #ffe6d0;
+  --lux-panel-mid: #f7d3ba;
+  --lux-panel-muted: #f2c8ad;
+  --lux-panel-contrast: #f0b98e;
+  --accent: var(--lux-accent);
+  --accent-2: var(--lux-accent-strong);
+  --text: var(--lux-text);
+  --muted: var(--lux-muted);
+  --bg: var(--lux-bg);
+  --card: var(--lux-card);
+  --border: var(--lux-border);
+}
+
+*{
+  box-sizing: border-box;
+}
+
+html, body, #root{
+  height: 100%;
+}
+
+body{
+  margin: 0;
+  font-family: 'Sora', 'Inter', 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--lux-bg);
+  background-image:
+    radial-gradient(900px 520px at 12% -10%, var(--lux-glow), transparent 60%),
+    radial-gradient(720px 420px at 90% 0%, var(--lux-accent-soft), transparent 55%),
+    linear-gradient(150deg, var(--lux-bg), var(--lux-bg-alt)),
+    repeating-linear-gradient(90deg, transparent 0, transparent 96px, rgba(255,255,255,0.018) 96px, rgba(255,255,255,0.018) 98px);
+  color: var(--lux-text);
+  transition: background-color 0.4s ease, color 0.3s ease;
+  line-height: 1.6;
+}
+
+a{
+  color: var(--lux-accent);
+  text-decoration: none;
+}
+
+a:hover{
+  color: var(--lux-accent-strong);
+}
+
+button,
+input,
+textarea,
+select{
+  font: inherit;
+  color: inherit;
+}
+
+::selection{
+  background: var(--lux-accent-strong);
+  color: var(--lux-bg);
+}
+
+.lux-input{
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 18px;
+  border: 1px solid var(--lux-border);
+  background: var(--lux-bg-alt);
+  color: var(--lux-text);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.lux-input:focus{
+  outline: none;
+  border-color: var(--lux-accent);
+  box-shadow: 0 0 0 2px var(--lux-accent-soft);
+}
+
+.lux-input:disabled{
+  opacity: 0.6;
+}
+
+.lux-button{
+  border: none;
+  border-radius: 18px;
+  padding: 12px 20px;
+  background: linear-gradient(120deg, var(--lux-accent), var(--lux-accent-strong));
+  color: var(--lux-bg);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.lux-button:disabled{
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.lux-button:not(:disabled):hover{
+  transform: translateY(-1px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.35);
+}
+
+.lux-button--ghost{
+  background: transparent;
+  color: var(--lux-text);
+  border: 1px solid var(--lux-border);
+  box-shadow: none;
+}
+
+.lux-button--ghost:not(:disabled):hover{
+  background: var(--lux-bg-alt);
+}
+
+.lux-pill,
+.lux-badge{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--lux-border);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lux-muted);
+}
+
+.lux-card{
+  background: var(--lux-card);
+  border: 1px solid var(--lux-border);
+  border-radius: 28px;
+  padding: clamp(20px, 3vw, 32px);
+  box-shadow: var(--lux-card-shadow);
+}
+
+.lux-card--soft{
+  background: var(--lux-surface);
+}
+
+.lux-divider{
+  width: 100%;
+  height: 1px;
+  background: var(--lux-border);
+  opacity: 0.6;
+}
+
+.visually-hidden{
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{
+    transition: none !important;
+  }
+}
+
+a{ color: var(--lux-accent); }
+
+::selection {
+  background: var(--lux-accent-strong);
+  color: var(--lux-bg);
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
