@@ -1,0 +1,212 @@
+.dash-wrap{
+  padding: clamp(20px, 3.5vw, 40px);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  animation: fadeIn 0.4s ease;
+}
+
+.dash-title{
+  margin: 0;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  background: linear-gradient(135deg, var(--lux-text) 60%, var(--lux-accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.dash-grid{
+  display: grid;
+  gap: 16px;
+  overflow: visible;
+}
+
+@media (min-width: 960px){
+  .dash-grid{
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+.panel{
+  background: var(--lux-surface);
+  border: 1px solid var(--lux-border);
+  border-radius: 18px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 110px;
+  box-shadow: var(--lux-card-shadow);
+  position: relative;
+  isolation: isolate;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  overflow: hidden;
+}
+
+.panel::before{
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--gold-gradient);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.panel:hover{
+  border-color: var(--lux-border-strong);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 36px rgba(0,0,0,0.25);
+}
+
+.panel:hover::before{
+  opacity: 0.6;
+}
+
+.panel-header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.panel-header h2{
+  margin: 0;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--lux-muted);
+  font-weight: 600;
+}
+
+.kpi-value{
+  font-size: clamp(26px, 3.5vw, 42px);
+  font-weight: 900;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  letter-spacing: -0.01em;
+}
+
+.kpi-delta{
+  font-size: 0.85rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--lux-contrast-soft);
+  font-weight: 700;
+}
+
+.kpi-delta.up{
+  color: var(--lux-success);
+  background: rgba(52, 211, 153, 0.15);
+}
+
+.kpi-delta.down{
+  color: var(--lux-danger-strong);
+  background: var(--lux-danger-soft);
+}
+
+.sparkline{
+  height: 60px;
+  margin-top: 4px;
+}
+
+.sparkline canvas{
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.badge-small{
+  background: var(--lux-bg-alt);
+  border: 1px solid var(--lux-border);
+  color: var(--lux-muted);
+  font-size: 0.65rem;
+  padding: 3px 8px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-weight: 700;
+}
+
+.flex-row{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.flex-col{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.list-condensed{
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88rem;
+}
+
+.list-condensed .row{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border: 1px solid var(--lux-border);
+  border-radius: 12px;
+  background: var(--lux-bg-alt);
+  transition: border-color 0.2s ease;
+}
+
+.list-condensed .row:hover{
+  border-color: var(--lux-border-strong);
+}
+
+.list-condensed .row span.secondary{
+  color: var(--lux-muted);
+  font-size: 0.82rem;
+}
+
+.link-btn{
+  background: transparent;
+  color: var(--lux-text);
+  border: 1px solid var(--lux-border);
+  padding: 8px 16px;
+  border-radius: 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.link-btn:hover{
+  background: var(--lux-bg-alt);
+  border-color: var(--lux-border-strong);
+  transform: translateY(-1px);
+}
+
+.section-heading{
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--lux-muted);
+  margin: 0;
+}
+
+@media (min-width: 960px){
+  .col-span-3{grid-column: span 3;}
+  .col-span-4{grid-column: span 4;}
+  .col-span-6{grid-column: span 6;}
+  .col-span-8{grid-column: span 8;}
+  .col-span-12{grid-column: span 12;}
+}
+
+.empty-msg{
+  color: var(--lux-muted);
+  font-size: 0.82rem;
+  font-style: italic;
+}

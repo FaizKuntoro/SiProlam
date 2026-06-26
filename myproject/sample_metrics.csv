@@ -1,0 +1,10 @@
+metric,before,after,change_pct,notes
+Waktu respons keputusan (menit),150,75,-50,"2–3 jam -> 1–2 jam (estimasi)"
+Frekuensi keputusan terlambat (kali/bulan),11,8,-27,"10–12 -> 7–9"
+Selisih stok vs kebutuhan (%),11,8,-27,"10–12% -> 7–9%"
+Efisiensi biaya operasional (Rp/bulan),0,6000000,0,"Estimasi konservatif 4–8 juta" 
+Pemanfaatan dashboard (% aktif mingguan),0,52,0,"45–60% range, contoh 52%"
+MAPE (%),18.5,14.2,-23.24,"Contoh metrik evaluasi setelah tuning"
+RMSE,32000,26000,-18.75,"Contoh" 
+R2,0.62,0.68,9.68,"Peningkatan kecil"
+DirectionalAccuracy (%),55,63,14.55,"Perubahan arah prediksi"

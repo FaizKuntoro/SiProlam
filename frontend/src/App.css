@@ -1,0 +1,102 @@
+.app-shell{
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.layout{
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(8px, 1.5vw, 20px);
+  padding: clamp(6px, 1.5vw, 16px);
+  padding-top: clamp(4px, 1vw, 10px);
+  padding-left: clamp(6px, 1.5vw, 16px);
+}
+
+.layout.with-sidebar{
+  gap: 0;
+  padding: 0;
+}
+
+.layout.with-sidebar .sidebar{
+  flex: 0 0 clamp(240px, 20vw, 300px);
+  max-width: clamp(240px, 20vw, 300px);
+  align-self: flex-start;
+}
+
+.content{
+  position: relative;
+  --content-pad: clamp(12px, 2vw, 20px);
+  padding: 0;
+  flex: 1;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  max-width: none;
+  margin: 0;
+  overflow: visible;
+  isolation: isolate;
+}
+
+.content::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: none;
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.content-inner{
+  position: relative;
+  z-index: 1;
+  padding: clamp(12px, 2vw, 18px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 3vw, 28px);
+}
+
+.backdrop{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  z-index: 25;
+}
+
+@media (max-width: 900px){
+  .layout{
+    flex-direction: column;
+    gap: clamp(12px, 4vw, 24px);
+    padding: clamp(12px, 4vw, 24px);
+    padding-top: clamp(10px, 4vw, 20px);
+    padding-left: clamp(12px, 4vw, 24px);
+  }
+
+  .layout:not(.with-sidebar) .sidebar{
+    display: none;
+  }
+
+  .layout.with-sidebar .sidebar{
+    position: fixed;
+    top: var(--nav-height);
+    left: 0;
+    width: min(82vw, 330px);
+    height: calc(100vh - var(--nav-height));
+    border-radius: 0;
+    z-index: 30;
+    box-shadow: 24px 0 60px rgba(0, 0, 0, 0.6);
+  }
+
+  .backdrop{
+    top: var(--nav-height);
+  }
+}
